@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Em Breve nos Cinemas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{# ---------------------------------------------------------------------
+   Macro: desenha um "cartaz" 100% original em SVG para cada tema.
+   Nenhuma imagem oficial é usada — só formas geométricas simples.
+--------------------------------------------------------------------- #}
+{% macro poster_art(theme, title) %}
+  {% if theme == "sunny" %}
+  <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartaz ilustrativo, tema ensolarado">
+    <rect width="300" height="420" fill="#FFD23F"/>
+    <circle cx="150" cy="150" r="200" fill="#FF9F1C"/>
+    <circle cx="150" cy="130" r="60" fill="#FFF3C4"/>
+    <g stroke="#FFF3C4" stroke-width="8" stroke-linecap="round">
+      <line x1="150" y1="20" x2="150" y2="45"/>
+      <line x1="240" y1="60" x2="222" y2="80"/>
+      <line x1="60" y1="60" x2="78" y2="80"/>
+    </g>
+    <path d="M0 300 Q75 260 150 300 T300 300 V420 H0 Z" fill="#123B8F"/>
+    <path d="M0 340 Q75 305 150 340 T300 340 V420 H0 Z" fill="#0B1E4A"/>
+  </svg>
+  {% elif theme == "midnight" %}
+  <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartaz ilustrativo, tema sombrio">
+    <rect width="300" height="420" fill="#0B1226"/>
+    <circle cx="220" cy="80" r="46" fill="#F6F1E2"/>
+    <circle cx="236" cy="66" r="46" fill="#0B1226"/>
+    <g fill="#FF4D8D">
+      <circle cx="50" cy="120" r="2.5"/>
+      <circle cx="90" cy="60" r="2"/>
+      <circle cx="130" cy="150" r="2.5"/>
+      <circle cx="40" cy="200" r="2"/>
+      <circle cx="180" cy="40" r="2"/>
+    </g>
+    <path d="M0 420 L60 260 L100 320 L140 220 L190 340 L230 250 L300 420 Z" fill="#3B1740"/>
+    <path d="M0 420 L40 320 L90 370 L150 280 L210 380 L260 300 L300 420 Z" fill="#1B0E2E"/>
+  </svg>
+  {% elif theme == "storm" %}
+  <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartaz ilustrativo, tema tempestade">
+    <rect width="300" height="420" fill="#1B2A4A"/>
+    <ellipse cx="150" cy="120" rx="140" ry="55" fill="#2F6FED"/>
+    <ellipse cx="90" cy="140" rx="90" ry="40" fill="#3B7CFA"/>
+    <ellipse cx="210" cy="150" rx="90" ry="38" fill="#3B7CFA"/>
+    <polyline points="140,190 160,190 130,240 155,240 120,300" fill="none" stroke="#FFD23F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 420 L30 300 L60 380 L100 260 L150 400 L200 270 L240 380 L270 300 L300 420 Z" fill="#0B1226"/>
+  </svg>
+  {% elif theme == "candy" %}
+  <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartaz ilustrativo, tema pop e colorido">
+    <rect width="300" height="420" fill="#FF4D8D"/>
+    <g stroke="#FFD23F" stroke-width="26">
+      <line x1="-40" y1="60" x2="60" y2="-40"/>
+      <line x1="0" y1="140" x2="140" y2="0"/>
+      <line x1="60" y1="220" x2="220" y2="60"/>
+      <line x1="140" y1="300" x2="300" y2="140"/>
+      <line x1="220" y1="380" x2="380" y2="220"/>
+    </g>
+    <circle cx="150" cy="230" r="70" fill="#F6F1E2"/>
+    <circle cx="150" cy="230" r="70" fill="none" stroke="#123B8F" stroke-width="10"/>
+    <circle cx="150" cy="230" r="30" fill="#123B8F"/>
+  </svg>
+  {% else %}
+  <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartaz ilustrativo, tema arena de luta">
+    <rect width="300" height="420" fill="#123B8F"/>
+    <rect x="20" y="150" width="260" height="150" fill="#0B1E4A"/>
+    <g stroke="#FFD23F" stroke-width="6">
+      <line x1="20" y1="150" x2="280" y2="150"/>
+      <line x1="20" y1="190" x2="280" y2="190"/>
+      <line x1="20" y1="230" x2="280" y2="230"/>
+    </g>
+    <circle cx="20" cy="150" r="8" fill="#FFD23F"/>
+    <circle cx="20" cy="230" r="8" fill="#FFD23F"/>
+    <circle cx="280" cy="150" r="8" fill="#FFD23F"/>
+    <circle cx="280" cy="230" r="8" fill="#FFD23F"/>
+    <circle cx="120" cy="90" r="40" fill="#FF4D8D"/>
+    <circle cx="190" cy="90" r="40" fill="#FFD23F"/>
+    <path d="M0 420 L300 420 L300 300 L0 300 Z" fill="#081226"/>
+  </svg>
+  {% endif %}
+{% endmacro %}
+
+<div class="shelf-glow" aria-hidden="true"></div>
+
+<header class="marquee">
+  <div class="marquee__inner">
+    <p class="marquee__eyebrow">Locadora do Bairro apresenta</p>
+    <h1 class="marquee__title">Em Breve <span>nos Cinemas</span></h1>
+    <p class="marquee__subtitle">
+      As próximas fitas chegando à prateleira. Clique no título de qualquer
+      filme para ver o cartaz.
+    </p>
+  </div>
+  <div class="marquee__bulbs" aria-hidden="true">
+    {% for _ in range(14) %}<span></span>{% endfor %}
+  </div>
+</header>
+
+<main class="shelf">
+  <div class="shelf__grid">
+    {% for movie in movies %}
+    {% set days_left = (movie.release_date - today).days %}
+    <article class="tape" style="--i: {{ loop.index0 }}">
+      <div class="tape__spine">
+        <span class="tape__genre">{{ movie.genre }}</span>
+        <span class="tape__badge">
+          {% if days_left > 0 %}
+            estreia em {{ days_left }} dia{{ 's' if days_left != 1 else '' }}
+          {% elif days_left == 0 %}
+            estreia hoje!
+          {% else %}
+            já em cartaz
+          {% endif %}
+        </span>
+      </div>
+
+      <button class="tape__poster" type="button"
+              data-open-modal="modal-{{ movie.id }}"
+              aria-haspopup="dialog">
+        {{ poster_art(movie.poster_theme, movie.title) }}
+        <span class="tape__play" aria-hidden="true">▶</span>
+      </button>
+
+      <div class="tape__info">
+        <button class="tape__title" type="button"
+                data-open-modal="modal-{{ movie.id }}">
+          {{ movie.title }}
+        </button>
+        <p class="tape__date">
+          {{ movie.release_date.strftime('%d/%m/%Y') }}
+        </p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</main>
+
+<footer class="disclaimer">
+  <p>
+    Datas e sinopses reunidas a partir de anúncios públicos, válidas na data
+    em que este site foi montado — confira sempre em um site de ingressos
+    antes de sair de casa. Os cartazes são artes originais, sem uso de
+    material oficial protegido.
+  </p>
+</footer>
+
+{# ------------------------- Modais de cartaz ------------------------- #}
+{% for movie in movies %}
+<div class="modal" id="modal-{{ movie.id }}" role="dialog" aria-modal="true"
+     aria-labelledby="modal-{{ movie.id }}-title" hidden>
+  <div class="modal__overlay" data-close-modal></div>
+  <div class="modal__panel">
+    <button class="modal__close" type="button" data-close-modal aria-label="Fechar">✕</button>
+    <div class="modal__poster">
+      {{ poster_art(movie.poster_theme, movie.title) }}
+    </div>
+    <div class="modal__details">
+      <p class="modal__genre">{{ movie.genre }}</p>
+      <h2 class="modal__title" id="modal-{{ movie.id }}-title">{{ movie.title }}</h2>
+      <p class="modal__meta">
+        <strong>Estreia:</strong> {{ movie.release_date.strftime('%d/%m/%Y') }}
+      </p>
+      <p class="modal__meta"><strong>Direção:</strong> {{ movie.director }}</p>
+      <p class="modal__meta"><strong>Elenco:</strong> {{ movie.cast }}</p>
+      <p class="modal__synopsis">{{ movie.synopsis }}</p>
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

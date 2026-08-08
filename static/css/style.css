@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Em Breve nos Cinemas — tokens de design
+   Paleta: azul de videolocadora + amarelo de fita cassete + rosa de sticker
+   ========================================================================== */
+:root {
+  --blue-deep:   #0B1E4A;
+  --blue-mid:    #123B8F;
+  --blue-bright: #2F6FED;
+  --yellow:      #FFD23F;
+  --yellow-dark: #E8A93B;
+  --cream:       #F6F1E2;
+  --magenta:     #FF4D8D;
+  --ink:         #081226;
+
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Space Grotesk", "Segoe UI", sans-serif;
+
+  --radius: 14px;
+  --shadow-tape: 0 10px 0 var(--ink), 0 14px 24px rgba(8, 18, 38, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--blue-deep);
+  color: var(--cream);
+  font-family: var(--font-body);
+  min-height: 100%;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(47, 111, 237, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(255, 210, 63, 0.12), transparent 40%);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* --------------------------------------------------------------------
+   Marquise / cabeçalho
+-------------------------------------------------------------------- */
+.marquee {
+  position: relative;
+  background: linear-gradient(180deg, var(--blue-mid) 0%, var(--blue-deep) 100%);
+  border-bottom: 6px solid var(--yellow);
+  padding: 3.5rem 1.5rem 2.75rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.marquee__inner { max-width: 720px; margin: 0 auto; }
+
+.marquee__eyebrow {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--yellow);
+}
+
+.marquee__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.02;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.marquee__title span {
+  color: var(--yellow);
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.marquee__subtitle {
+  margin: 1rem auto 0;
+  max-width: 480px;
+  color: rgba(246, 241, 226, 0.75);
+  font-size: 0.98rem;
+}
+
+.marquee__bulbs {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 18px;
+  pointer-events: none;
+}
+
+.marquee__bulbs span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 8px 2px rgba(255, 210, 63, 0.8);
+  animation: bulb-flicker 1.6s infinite ease-in-out;
+}
+
+.marquee__bulbs span:nth-child(odd) { animation-delay: 0.35s; }
+.marquee__bulbs span:nth-child(3n) { animation-delay: 0.7s; }
+
+@keyframes bulb-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* --------------------------------------------------------------------
+   Prateleira / grade de filmes
+-------------------------------------------------------------------- */
+.shelf {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 1rem;
+}
+
+.shelf__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 2rem 1.75rem;
+}
+
+.tape {
+  background: var(--blue-mid);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-tape);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(0);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  animation: rise-in 0.5s ease backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tape:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 0 var(--ink), 0 22px 28px rgba(8, 18, 38, 0.5);
+}
+
+.tape__spine {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 0.45rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tape__genre { white-space: nowrap; }
+
+.tape__badge {
+  background: var(--magenta);
+  color: var(--cream);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.62rem;
+}
+
+.tape__poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  line-height: 0;
+}
+
+.tape__poster svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tape__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: var(--cream);
+  background: rgba(8, 18, 38, 0.45);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.tape__poster:hover .tape__play,
+.tape__poster:focus-visible .tape__play {
+  opacity: 1;
+}
+
+.tape__info {
+  padding: 0.9rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.tape__title {
+  background: none;
+  border: none;
+  color: var(--cream);
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+
+.tape__title:hover,
+.tape__title:focus-visible {
+  color: var(--yellow);
+  text-decoration-color: var(--yellow);
+}
+
+.tape__date {
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgba(246, 241, 226, 0.65);
+}
+
+/* --------------------------------------------------------------------
+   Rodapé
+-------------------------------------------------------------------- */
+.disclaimer {
+  max-width: 780px;
+  margin: 2rem auto 3rem;
+  padding: 0 1.5rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(246, 241, 226, 0.5);
+}
+
+/* --------------------------------------------------------------------
+   Modal do cartaz
+-------------------------------------------------------------------- */
+.modal[hidden] { display: none; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 18, 38, 0.8);
+  backdrop-filter: blur(2px);
+}
+
+.modal__panel {
+  position: relative;
+  background: var(--blue-mid);
+  border: 3px solid var(--yellow);
+  border-radius: var(--radius);
+  max-width: 720px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 230px) 1fr;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  animation: pop-in 0.18s ease;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal__close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  z-index: 2;
+}
+
+.modal__poster { line-height: 0; }
+.modal__poster svg { width: 100%; height: auto; display: block; }
+
+.modal__details {
+  padding: 1.5rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.modal__genre {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.7rem;
+  margin: 0 0 0.25rem;
+  line-height: 1.05;
+}
+
+.modal__meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(246, 241, 226, 0.85);
+}
+
+.modal__meta strong { color: var(--cream); }
+
+.modal__synopsis {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(246, 241, 226, 0.85);
+}
+
+@media (max-width: 560px) {
+  .modal__panel {
+    grid-template-columns: 1fr;
+    max-height: 85vh;
+  }
+  .modal__poster { max-height: 40vh; }
+  .modal__poster svg { height: 100%; object-fit: cover; }
+}
